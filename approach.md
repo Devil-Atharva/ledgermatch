@@ -1,7 +1,7 @@
 # Approach
 
 LedgerMatch helps a reviewer find payments whose expected and settled
-amounts differ. The browser sends comma-separated rows to `app.py`.
+amounts differ. The browser sends the values from each input box to `app.py`.
 `product.py` prepares the inputs and calls `workflows.py`. The offline
 demo reads the sample dataset and calls the same calculations.
 
@@ -58,10 +58,24 @@ Only B needs follow-up, short by 100 paise. At 1,000 paise paid out,
 the follow-up list is empty. At 1,100, B shows a difference of -100 and
 the excess label. With the same split and differently formatted rows
 used in the screenshots, A is matched and B is marked excess.
-The targeted run passed 15 tests. Final discovery passed all 312
+The targeted run passed 15 tests. Discovery after the three fixes passed all 312
 tests (300 supplied, 12 new), and the demo processed all 6,000 records.
 
 Reproduce with `py -3 app.py`, `py -3 demo.py` and
 `py -3 -m unittest discover -v`. On macOS or Linux use `python3`.
 See [issue 3 evidence](evidence/03-settlement-matching/).
-The original feature and its tests are pending.
+## 4. Smart Exception Triage and payment filters
+
+The reviewer can see the largest payment differences first or find a
+specific payment. The HTML form sends optional filters. `app.py` keeps
+the selected values and reads the amount as a whole number. `product.py`
+filters the payment rows and sorts the follow-up list by the size of the
+difference. The All payments table keeps the original payment order.
+
+The [README demo](README.md#try-both-features) showed C102, C103, then B.
+The combined filters found only C102. An unknown reference showed no
+payments, and clearing filters brought back the same entered rows.
+The input sections use one box per value. The browser sends the fields in
+row order, and `render()` rebuilds the rows before calling `evaluate()`.
+The input tests cover a negative event amount and an incomplete row.
+Nine review and input tests passed. Full discovery passed 321 tests.

@@ -25,3 +25,14 @@ would also work but would use more space. The browser and the matcher
 share the same reference rules. If large inputs become common, an index
 of settlements by reference could avoid repeated browser scans at the
 cost of holding the index in memory. No speed improvement was measured.
+
+## 4. Focus the review list
+
+In the README example, the 300-paise differences now appear before the
+100-paise difference. Search can reduce four payments to one or return
+an empty list. The app uses the payment rows it already builds and sorts
+only the exceptions. The filters reuse the existing reference format.
+Each section uses the same row controls and keeps the existing
+reconciliation code. We checked the displayed order and filter results.
+No timing comparison
+was made.

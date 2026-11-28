@@ -24,3 +24,5 @@ totaling and a clear excess label, and added workflow and browser
 regression tests. It verified the same browser inputs before and after,
 ran the full suite and demo, and prepared the pull request. The original
 feature was deferred at the student's request.
+
+We improved the UI with the help of AI.

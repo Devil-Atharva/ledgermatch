@@ -48,5 +48,16 @@ and excessive refunds show invalid. Five targeted tests passed.
 
 The matcher now adds all rows for the normalized reference and reports
 missing, matched, short or excess. With the default browser input, A
-matches and only B is short. Final discovery passed 312 tests.
+matches and only B is short. Discovery after the three fixes passed 312 tests.
 [Browser and test evidence](evidence/03-settlement-matching/).
+
+## Added review features
+
+Smart Exception Triage orders Follow-up exceptions by the size of the
+payment difference. Payment filters combine reference, status, and exact
+amount matches. The browser demo confirmed that C102 and C103 tie at
+300 paise and stay ahead of B at 100 paise. Running the three filters
+together finds C102, and an unknown reference shows an empty result.
+Each payment, settlement, and refund row has its own field boxes and
+controls to add or remove a row. The [README](README.md#try-both-features)
+has the sample inputs.

@@ -22,3 +22,5 @@ total and presence checks. It added tests and verified the default
 example, zero and missing rows, excess payouts and form validation.
 It also prepared the documentation and pull request. Final discovery
 passed all 300 supplied tests and 12 added tests.
+
+AI helped update the UI with separate input boxes, row controls, and clearer buttons.

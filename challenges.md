@@ -26,3 +26,12 @@ status check said missing. For a zero total, the code also needs to know
 whether a matching row was present. A simple `found` flag records that
 fact. Regression tests cover equal-value payouts, reference formats,
 excess after an exact row, zero vs. absent, and the browser follow-up list.
+
+## 4. Compare payment differences of either sign
+
+Sorting by the signed difference would put a large excess below a small
+shortage. We sort by size and still display the original sign. Equal
+sizes keep the original order. The amount filter also treats zero as a
+real search value. Tests cover ties, a zero amount, combined filters,
+an empty result, and clearing filters after editing the input. A missing
+field now leaves the other boxes available to fix instead of losing the row.
