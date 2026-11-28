@@ -19,8 +19,9 @@ def render_entry_row(key, columns, row):
         value = row[index] if index < len(row) else ""
         number = ' type="number" step="1"' if column.endswith("(paise)") else ""
         cells.append(
+            f'<label class="entry-field"><span>{escape(column)}</span>'
             f'<input name="{key}-{index}"{number} value="{escape(value)}" '
-            f'aria-label="{escape(column)}" required>'
+            f'aria-label="{escape(column)}" required></label>'
         )
     return (
         '<div class="entry-row">' + "".join(cells)
@@ -29,15 +30,14 @@ def render_entry_row(key, columns, row):
 
 
 def render_entry_box(key, label, columns, rows):
-    headings = "".join(f"<span>{escape(column)}</span>" for column in columns)
     entries = "".join(render_entry_row(key, columns, row) for row in (rows or [[]]))
     blank_row = render_entry_row(key, columns, [])
     return (
         f'<div class="input-box entry-box" role="group" aria-label="{escape(label)}">'
-        f'<h3>{escape(label)}</h3><div class="entry-head" aria-hidden="true">{headings}</div>'
+        f'<h3>{escape(label)}</h3>'
         f'<div class="entry-rows">{entries}</div>'
         f'<template>{blank_row}</template>'
-        '<button type="button" class="secondary add-row">Add row</button></div>'
+        '<button type="button" class="secondary add-row"><span aria-hidden="true">+</span> Add row</button></div>'
     )
 
 

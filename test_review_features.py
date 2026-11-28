@@ -98,6 +98,24 @@ class ReviewFeatureTests(unittest.TestCase):
         self.assertIn('name="events-1" value="refund"', page)
         self.assertIn('value="-100" aria-label="Signed amount (paise)"', page)
 
+    def test_each_input_box_has_a_visible_label_in_every_row(self):
+        page = render({})
+        for name, label, count in (
+            ("events-0", "Payment reference", 4),
+            ("events-1", "Event ID", 4),
+            ("events-2", "Signed amount (paise)", 4),
+            ("settled-0", "Line ID", 4),
+            ("settled-1", "Payment reference", 4),
+            ("settled-2", "Settled amount (paise)", 4),
+            ("refunds-0", "Payment reference", 3),
+            ("refunds-1", "Amount captured (paise)", 3),
+            ("refunds-2", "Cumulative refund (paise)", 3),
+        ):
+            with self.subTest(name=name):
+                field = f'<label class="entry-field"><span>{label}</span><input name="{name}"'
+                self.assertEqual(page.count(field), count)
+        self.assertNotIn("<textarea", page)
+
     def test_missing_box_shows_error_without_dropping_the_other_cells(self):
         page = render({}, form={
             "events-0": ["PAY-1", "PAY-2"],
