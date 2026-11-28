@@ -1,13 +1,12 @@
 # Challenges
 
-This file is compulsory. Write a truthful account of the work, including places where you got stuck. A challenge can be a confusing data shape, a bug that was hard to reproduce, an unfamiliar library, or an approach that did not work.
+## 1. Event identity and keeping the baseline clean
 
-## Challenge 1
-- What happened?
-- What did you try first, and what did you observe?
-- How did you find the cause?
-- What change resolved it?
-- What would you do differently next time?
+Equal amounts can come from different events. The regression uses two
+separate 15-paise refunds and repeats only one ID. The starter returned
+55 paise. The fixed result is 70. An empty event list still returns zero.
 
-## Other challenges
-Add a section for each significant obstacle. If you had no major blockers, explain what you checked to confirm the work was straightforward.
+The evaluation checkout already had a working set-based draft and a refund
+parameter rename. Baseline checks used a separate worktree at `main` so
+they ran against the original code. The first commit carries forward the
+event draft and preserves the starter refund signature for the next issue.

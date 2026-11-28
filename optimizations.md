@@ -1,10 +1,10 @@
 # Optimizations
 
-## Implemented
-Describe any improvement to speed, memory use, reliability, clarity, or usability. Include a before-and-after measurement if you have one; do not invent measurements.
+## 1. Track event IDs in one pass
 
-## Considered but not implemented
-Describe other options and why you did not implement them within the evaluation scope.
-
-## Future improvements
-List the next improvements you would make with more time, data, or production infrastructure.
+With the default browser input, counting the repeated A-01 notification
+once reduces A's expected amount from 2,000 to 1,000 paise. The loop makes
+one pass through the events and needs space for one entry per unique ID.
+A dictionary could also keep the first entry, but it would store amounts
+we already add to the running total. The change was verified for correctness
+with the same inputs before and after. No timing comparison was made.

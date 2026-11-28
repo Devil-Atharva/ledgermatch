@@ -1,5 +1,9 @@
 # AI Tool Use
 
-State either “No AI tools used” or list the tools and the parts of the work they assisted with.
+## 1. Prevent duplicate postings
 
-For each use, describe what you asked for, what you accepted or changed, and how you verified the result. Do not paste private data or secrets into AI tools. You are responsible for understanding and defending all submitted code.
+An AI coding assistant helped review the assignment and verify the local
+set-based `net()` draft. It added tests for equal-valued refunds with different
+IDs, a retried refund, and an empty event list. The original failure was
+reproduced on `main`, and the browser and tests were run again after the fix.
+The evidence records the observed results.

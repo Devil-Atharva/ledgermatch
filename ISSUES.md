@@ -29,3 +29,11 @@ Reproduce with python3 -m unittest -v from the track directory. Inspect the fail
 ## Browser acceptance and original feature
 
 Show net payments, refund states and settlement exceptions with expected and actual totals. Verify the workflow with the browser starter and add one original feature. Record a normal case and an edge case with expected and observed results.
+
+## Implementation notes
+
+### 1. Prevent duplicate postings
+
+A repeated event ID previously raised A's expected amount to 2,000 paise.
+Tracking seen IDs gives the correct 1,000. The targeted run passed 3 tests.
+[Browser and test evidence](evidence/01-event-postings/).
