@@ -18,3 +18,11 @@ capture of 2 and tries -1, 0, 1, 2 and 3. Before the change, three of those
 checks failed. After the change all five passed. A second test checks
 that callers can still use the original `capture` keyword. Refund review
 classifies an amount independently of the payment balance.
+
+## 3. Match totals, including zero
+
+The starter could display the right settled number while its separate
+status check said missing. For a zero total, the code also needs to know
+whether a matching row was present. A simple `found` flag records that
+fact. Regression tests cover equal-value payouts, reference formats,
+excess after an exact row, zero vs. absent, and the browser follow-up list.

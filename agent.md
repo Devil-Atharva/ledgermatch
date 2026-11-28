@@ -16,3 +16,11 @@ AI assistance added explicit refund checks, kept the original `capture`
 parameter, added two regression tests, and recorded the browser and test
 results. The targeted run was green. The full run still showed the
 settlement matching failures.
+
+## 3. Reconcile settlement records
+
+AI assistance shared the reference normalization rule, added settlement
+totaling and a clear excess label, and added workflow and browser
+regression tests. It verified the same browser inputs before and after,
+ran the full suite and demo, and prepared the pull request. The original
+feature was deferred at the student's request.

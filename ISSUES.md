@@ -43,3 +43,10 @@ Tracking seen IDs gives the correct 1,000. The targeted run passed 3 tests.
 A refund of 200 against a capture of 1,000 now shows partial. Negative
 and excessive refunds show invalid. Five targeted tests passed.
 [Browser and test evidence](evidence/02-refund-states/).
+
+### 3. Reconcile settlement records
+
+The matcher now adds all rows for the normalized reference and reports
+missing, matched, short or excess. With the default browser input, A
+matches and only B is short. Final discovery passed 312 tests.
+[Browser and test evidence](evidence/03-settlement-matching/).

@@ -42,3 +42,26 @@ failures (304 tests total).
 
 Reproduce with `py -3 -m unittest -v -k test_state` and
 `py -3 -m unittest discover -v`. See [issue 2 evidence](evidence/02-refund-states/).
+
+## 3. Reconcile settlement rows
+
+`match()` checked for one exact reference and amount pair. It missed
+split payouts and treated short and excess payouts as missing. One shared
+normalizer now removes hyphens and surrounding whitespace and ignores
+letter case. The matcher adds every matching row and keeps a separate
+flag for whether a row exists. A zero-value row and no row can therefore
+produce different statuses. The browser spells out `excess payout`
+and keeps the signed difference.
+
+With the default browser inputs, A matches and stays in All payments.
+Only B needs follow-up, short by 100 paise. At 1,000 paise paid out,
+the follow-up list is empty. At 1,100, B shows a difference of -100 and
+the excess label. With the same split and differently formatted rows
+used in the screenshots, A is matched and B is marked excess.
+The targeted run passed 15 tests. Final discovery passed all 312
+tests (300 supplied, 12 new), and the demo processed all 6,000 records.
+
+Reproduce with `py -3 app.py`, `py -3 demo.py` and
+`py -3 -m unittest discover -v`. On macOS or Linux use `python3`.
+See [issue 3 evidence](evidence/03-settlement-matching/).
+The original feature and its tests are pending.

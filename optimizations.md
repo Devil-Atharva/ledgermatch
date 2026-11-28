@@ -15,3 +15,13 @@ For a capture of 1,000, the same input of 200 now returns partial instead of
 refunded. A percentage would require division and would add rounding
 questions. Direct integer comparisons keep the four states easy to explain
 and use constant space and a fixed number of comparisons.
+
+## 3. Total matching rows in one pass
+
+For A's two 500-paise rows, the old status was missing. With the expected
+total corrected to 1,000, the new status is matched. The loop keeps only
+a running total and a flag. Collecting all matching amounts in a list
+would also work but would use more space. The browser and the matcher
+share the same reference rules. If large inputs become common, an index
+of settlements by reference could avoid repeated browser scans at the
+cost of holding the index in memory. No speed improvement was measured.

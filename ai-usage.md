@@ -14,3 +14,11 @@ An AI coding assistant helped implement the refund boundaries and verify
 the original function signature. It ran the failing starter cases, the new
 boundary checks, and the browser example with zero, partial, full,
 negative and excessive refunds.
+
+## 3. Reconcile settlement records
+
+An AI coding assistant helped implement the shared normalization, payout
+total and presence checks. It added tests and verified the default
+example, zero and missing rows, excess payouts and form validation.
+It also prepared the documentation and pull request. Final discovery
+passed all 300 supplied tests and 12 added tests.
