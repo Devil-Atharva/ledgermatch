@@ -10,3 +10,11 @@ The evaluation checkout already had a working set-based draft and a refund
 parameter rename. Baseline checks used a separate worktree at `main` so
 they ran against the original code. The first commit carries forward the
 event draft and preserves the starter refund signature for the next issue.
+
+## 2. Refund boundary cases
+
+The single check treated a negative refund as true. The new test uses a
+capture of 2 and tries -1, 0, 1, 2 and 3. Before the change, three of those
+checks failed. After the change all five passed. A second test checks
+that callers can still use the original `capture` keyword. Refund review
+classifies an amount independently of the payment balance.

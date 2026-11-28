@@ -1,6 +1,6 @@
 import unittest
 
-from workflows import net
+from workflows import net, state
 
 
 class WorkflowRegressionTests(unittest.TestCase):
@@ -11,3 +11,18 @@ class WorkflowRegressionTests(unittest.TestCase):
 
     def test_net_empty_returns_zero(self):
         self.assertEqual(net([]), 0)
+
+    def test_refund_boundaries(self):
+        cases = [
+            (-1, "invalid"),
+            (0, "captured"),
+            (1, "partial"),
+            (2, "refunded"),
+            (3, "invalid"),
+        ]
+        for refund, expected in cases:
+            with self.subTest(refund=refund):
+                self.assertEqual(state(2, refund), expected)
+
+    def test_capture_keyword_is_supported(self):
+        self.assertEqual(state(capture=5, refund=5), "refunded")

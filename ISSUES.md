@@ -37,3 +37,9 @@ Show net payments, refund states and settlement exceptions with expected and act
 A repeated event ID previously raised A's expected amount to 2,000 paise.
 Tracking seen IDs gives the correct 1,000. The targeted run passed 3 tests.
 [Browser and test evidence](evidence/01-event-postings/).
+
+### 2. Classify refunds and reversals
+
+A refund of 200 against a capture of 1,000 now shows partial. Negative
+and excessive refunds show invalid. Five targeted tests passed.
+[Browser and test evidence](evidence/02-refund-states/).

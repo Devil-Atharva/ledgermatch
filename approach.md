@@ -25,3 +25,20 @@ belonged to refund classification and settlement matching.
 
 Reproduce with `py -3 app.py`, `py -3 -m unittest -v -k test_net` and
 `py -3 -m unittest discover -v`. See [issue 1 evidence](evidence/01-event-postings/).
+
+## 2. Classify refunds and reversals
+
+`state()` used a true-or-false check. It called every nonzero refund
+`refunded`, including partial, negative and excessive values. The fix
+checks the amount against the original positive capture. Out-of-range
+refunds are invalid, zero is captured, an equal refund is refunded, and
+an amount between the two is partial.
+
+With a capture of 1,000 paise, the browser now labels 200 as partial,
+-1 and 1,001 as invalid, zero as captured, and 1,000 as refunded.
+The supplied partial, negative and excessive tests and the two new
+refund tests passed. Discovery found 220 passes and 84 settlement
+failures (304 tests total).
+
+Reproduce with `py -3 -m unittest -v -k test_state` and
+`py -3 -m unittest discover -v`. See [issue 2 evidence](evidence/02-refund-states/).

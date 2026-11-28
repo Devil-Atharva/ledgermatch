@@ -9,3 +9,10 @@ The starter ran in a detached worktree at `main`. The original suite and
 the dataset stayed intact. Evidence uses synthetic rows. Test screenshots
 show actual command output in a browser with the local directory prefix
 removed from failing tracebacks.
+
+## 2. Classify refunds and reversals
+
+AI assistance added explicit refund checks, kept the original `capture`
+parameter, added two regression tests, and recorded the browser and test
+results. The targeted run was green. The full run still showed the
+settlement matching failures.
