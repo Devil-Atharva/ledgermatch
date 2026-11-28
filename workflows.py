@@ -1,3 +1,7 @@
+# def net(events):
+#     return sum(amount for key,amount in events)
+
+
 def net(events):
     seen_ids = set()
     total = 0
@@ -8,6 +12,10 @@ def net(events):
         total += amount
     return total
 
+# def state(capture, refund):
+#     return "refunded" if refund else "captured"
+
+
 def state(capture, refund):
     if refund < 0 or refund > capture:
         return "invalid"
@@ -17,22 +25,27 @@ def state(capture, refund):
         return "refunded"
     return "partial"
 
+
 def normalized(reference):
     return reference.replace("-", "").strip().upper()
 
 
+# def match(ref, expected, rows):
+#     return "matched" if (ref,expected) in map(tuple,rows) else "missing"
+
 def match(ref, expected, rows):
-    target = normalized(ref)
+    ref = normalized(ref)
     found = False
     settled = 0
     for row_ref, amount in rows:
-        if normalized(row_ref) == target:
+        if normalized(row_ref) == ref:
             found = True
             settled += amount
     if not found:
         return "missing"
     if settled == expected:
         return "matched"
-    if settled < expected:
+    elif settled < expected:
         return "short"
-    return "excess"
+    else:
+        return "excess"
